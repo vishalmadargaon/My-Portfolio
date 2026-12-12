@@ -1,54 +1,26 @@
-# Vishal's Developer Portfolio 🚀
+# Vishal Madargaon — Interactive 3D & Kinetic AI Portfolio
 
-**Live Portfolio:** [my-portfolio-eight-teal-50.vercel.app](my-portfolio-eight-teal-50.vercel.app)
+> **Live Site:** https://vishalmadargaon.vercel.app/
+> **Co-Founder Venture:** [Genz4U Studio](https://genz4u.pages.dev) (`@genz4u.studio`)
 
-Hi, I'm Vishal! AI Engineer specified in Building Scalable applications.
+## Overview
+Built with **React 18**, **TypeScript**, **Vite**, **Three.js / WebGL shaders**, **Framer Motion**, **Lenis**, and kinetic scroll choreography:
+- **Opening Hero + Hanging Physics ID Card** featuring **Co-Founder of Genz4U** spotlight and live engineering metrics (`239+` daily active AI users, `1,037` GitHub contributions, `1,298` LinkedIn followers)
+- **Sticky Blur-to-Focus Scroll Reveal Manifesto** (`#story`)
+- **6 Animated 3D Agent & Capability Cards + Interactive 3D Buse Cursor Explorer** (`#capabilities`)
+- **3D Concave Cylindrical Project Carousel** (`#work`) & **Horizontal Accordion Studio Gallery** (`#expand`)
+- **Paged Watch Reels (`#skiper29`)** with inline hover playback and lightbox showreel modal for **PromptArena**, **InsightLens**, **KisanLink**, **Smart AI Invoice**, **Workspace Radar AI**, and **EstateDirect**
+- **After-Dark WebGL Silk Deck (`#evening`)** showcasing **Yanisa Execution**, DeepMind recognition, swipeable experience cards, and contribution heatmap
+- **5-Colorway Soft-Cycle Closing Sheet (`#closing`)** & precision chapter scroll progress rail
 
-## 🛠️ Tech Stack
-* **Frontend:** HTML5, CSS3, Tailwind CSS
-* **Backend:** Node.js, FastAPI
-* **Mobile:** Android Development (Android Studio)
-* **Tools & Deployment:** Git, GitHub, Vercel
+## Local Development
+```bash
+npm install
+npm run dev
+npm run build
+```
 
-## 💼 Experience
-* **Android Development Intern** @ Mind Matrix
-* **Full Stack Developer Intern** @ Navoditha Infotech Pvt. Ltd.
-* **Mobile Development Intern** @ UDR Crafts
-
-## 📂 Featured Projects
-
-### 1. KisanLink
-A full-stack agriculture platform designed to assist farmers with intelligent, contextual agricultural insights. 
-* **Status:** Deployed live on Vercel.
-
-### 2. SmartInvoice
-A full-stack SaaS platform that uses AI models to automatically extract data from unstructured invoice PDFs and images. It features secure authentication and a real-time dashboard for tracking billing history.
-* *Status:* Deployed live on Vercel.
-
-### 3. InsightLens
-A full-stack SaaS platform that uses AI models to automatically extract data from unstructured invoice PDFs and images. It features secure authentication and a real-time dashboard for tracking billing history.
-* **Status:** Deployed live on Vercel.
-
----
-
-## 💻 Run This Portfolio Locally
-
-If you want to clone and run this portfolio project on your local machine, follow these steps:
-
-**Prerequisites:** * Node.js installed
-
-**1. Install dependencies:**
-`npm install`
-
-**2. Run the development server:**
-`npm run dev`
-
-*(Note: If your project uses a different command to start, like `npm start`, replace it above.)*
-
----
-
-## 📫 Let's Connect
-* **LinkedIn:** [https://www.linkedin.com/in/vishal-madargaon-303503324/](https://www.linkedin.com/in/vishal-madargaon-303503324/)
-* **GitHub:** [https://github.com/vishalmadargaon](https://github.com/vishalmadargaon)
-* **Email:** [vishalmadargaon120@gmail.com](vishalmadargaon120@gmail.com)
-*
+## Technical SEO
+- Google Search Console site verification preserved
+- Canonical, Open Graph, Twitter cards, and rich JSON-LD (`Person`, `WebSite`, `ProfilePage`, `ItemList`, `FAQPage`)
+- `public/sitemap.xml`, `public/robots.txt`, `public/llms.txt`, and `vercel.json` headers & rewrites

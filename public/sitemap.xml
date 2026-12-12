@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://vishalmadargaon.vercel.app/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://vishalmadargaon.vercel.app/images/vishal-id-studio.jpg</image:loc>
+      <image:title>Vishal Madargaon — AI Developer and Co-Founder of Genz4U</image:title>
+      <image:caption>Vishal Madargaon official portrait and AI Developer credential card</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vishalmadargaon.vercel.app/images/projects/prompt-arena-v2.jpg</image:loc>
+      <image:title>PromptArena — Multimodal Prompt Studio by Vishal Madargaon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vishalmadargaon.vercel.app/images/projects/insightlens-v2.jpg</image:loc>
+      <image:title>InsightLens — Real-Time AI Vision App by Vishal Madargaon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vishalmadargaon.vercel.app/images/projects/kisanlink-v2.jpg</image:loc>
+      <image:title>KisanLink — Voice AI Agri-Marketplace by Vishal Madargaon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vishalmadargaon.vercel.app/images/projects/smart-invoice.jpg</image:loc>
+      <image:title>Smart AI Invoice — Automated Billing SaaS by Vishal Madargaon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vishalmadargaon.vercel.app/images/projects/workspace-radar.jpg</image:loc>
+      <image:title>Workspace Radar AI — Autonomous Lead Agent by Vishal Madargaon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vishalmadargaon.vercel.app/images/projects/estate-direct.jpg</image:loc>
+      <image:title>EstateDirect — Zero-Brokerage Real-Estate Platform by Vishal Madargaon</image:title>
+    </image:image>
+  </url>
+</urlset>

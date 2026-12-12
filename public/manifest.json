@@ -1,0 +1,21 @@
+{
+  "name": "Vishal Madargaon — AI Developer & Full-Stack Engineer",
+  "short_name": "Vishal Madargaon",
+  "description": "Portfolio of Vishal Madargaon — AI Developer, Co-Founder of Genz4U, and Full-Stack Engineer building Carbon, Argon & ChatGPT Astra agentic systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#111114",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/images/vishal-id-studio.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
