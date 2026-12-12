@@ -46,7 +46,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|videos/|favicon\\.svg|manifest\\.json|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
+      "source": "/((?!assets/|images/|videos/|favicon\\.ico|favicon\\.svg|favicon-.*\\.png|apple-touch-icon\\.png|manifest\\.json|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
       "destination": "/index.html"
     }
   ]
