@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { FEATURED_PROJECTS, ProjectCardData } from '../data/portfolio';
 import { TextRoll } from './RollingText';
+import { prefetchReel, useResolvedReelSrc, warmAllReels } from '../utils/reelCache';
 
 function HoverReelCard({
   project,
@@ -26,13 +27,21 @@ function HoverReelCard({
 }) {
   const vidRef = useRef<HTMLVideoElement>(null);
   const [hovered, setHovered] = useState(false);
+  const [frameReady, setFrameReady] = useState(false);
+  const { src: resolvedSrc } = useResolvedReelSrc(project.reelUrl);
 
   const handleEnter = () => {
     setHovered(true);
     onSelect();
+    prefetchReel(project.reelUrl);
     const v = vidRef.current;
     if (v) {
-      v.currentTime = 0;
+      if (v.readyState >= 2) setFrameReady(true);
+      try {
+        v.currentTime = 0;
+      } catch {
+        // Seek will apply once metadata is ready
+      }
       v.play().catch(() => {});
     }
   };
@@ -45,10 +54,13 @@ function HoverReelCard({
     }
   };
 
+  const showVideo = hovered && frameReady;
+
   return (
     <motion.div
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
+      onPointerDown={() => prefetchReel(project.reelUrl)}
       onClick={onOpenModal}
       whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 260, damping: 20 }}
@@ -73,26 +85,28 @@ function HoverReelCard({
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            opacity: hovered ? 0 : 1,
-            transition: 'opacity 0.25s ease',
+            opacity: showVideo ? 0 : 1,
+            transition: 'opacity 0.2s ease',
           }}
         />
         <video
           ref={vidRef}
-          src={project.reelUrl}
+          src={resolvedSrc}
           poster={project.thumbnail}
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
+          onPlaying={() => setFrameReady(true)}
+          onLoadedData={() => setFrameReady(true)}
           style={{
             position: 'absolute',
             inset: 0,
             width: '100%',
             height: '100%',
             objectFit: 'contain',
-            opacity: hovered ? 1 : 0,
-            transition: 'opacity 0.25s ease',
+            opacity: showVideo ? 1 : 0,
+            transition: 'opacity 0.2s ease',
           }}
         />
 
@@ -150,6 +164,7 @@ function HoverReelCard({
 
 /* Exact Skiper29 Scroll Choreography & Styling + Hover-to-Play Paged Watch Reel */
 export function Skiper29Showcase() {
+  const sectionRef = useRef<HTMLElement>(null);
   const heroWrapRef = useRef<HTMLDivElement>(null);
   const trailerWrapRef = useRef<HTMLDivElement>(null);
   const stageVideoRef = useRef<HTMLVideoElement>(null);
@@ -176,19 +191,66 @@ export function Skiper29Showcase() {
   const innerScale = useTransform(trailerProgress, [0.15, 0.85], [1, 1.3]);
 
   const activeProj = FEATURED_PROJECTS[reelIdx];
+  const { src: activeReelSrc } = useResolvedReelSrc(activeProj.reelUrl);
+
+  // Proactively warm all compact faststart reels in memory when approaching #skiper29 (or shortly after load)
+  useEffect(() => {
+    const el = sectionRef.current;
+    let started = false;
+    const triggerWarm = () => {
+      if (started) return;
+      started = true;
+      void warmAllReels();
+    };
+
+    const timer = setTimeout(triggerWarm, 1800);
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      return () => clearTimeout(timer);
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          triggerWarm();
+          io.disconnect();
+        }
+      },
+      { rootMargin: '1600px 0px' }
+    );
+    io.observe(el);
+    return () => {
+      clearTimeout(timer);
+      io.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const v = stageVideoRef.current;
     if (!v) return;
     if (stageHovered) {
+      prefetchReel(activeProj.reelUrl);
       v.play().catch(() => {});
     } else {
       v.pause();
     }
-  }, [stageHovered, reelIdx]);
+  }, [stageHovered, reelIdx, activeProj.reelUrl, activeReelSrc]);
+
+  useEffect(() => {
+    if (!reelOpen) return;
+    const v = modalVideoRef.current;
+    if (!v) return;
+    v.muted = modalMuted;
+    v.play().catch(() => {
+      // Mobile browsers block unmuted autoPlay on some taps; fallback cleanly to muted immediate play
+      v.muted = true;
+      setModalMuted(true);
+      v.play().catch(() => {});
+    });
+  }, [reelOpen, reelIdx, activeReelSrc]);
 
   return (
     <section
+      ref={sectionRef}
       id="skiper29"
       style={{
         backgroundColor: '#F9F7EF',
@@ -386,12 +448,12 @@ export function Skiper29Showcase() {
             />
             <video
               ref={stageVideoRef}
-              src={activeProj.reelUrl}
+              src={activeReelSrc}
               poster={activeProj.thumbnail}
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               style={{
                 position: 'absolute',
                 inset: 0,
@@ -672,14 +734,15 @@ export function Skiper29Showcase() {
               <div style={{ position: 'relative', aspectRatio: '16 / 9', backgroundColor: '#000000' }}>
                 <video
                   ref={modalVideoRef}
-                  key={activeProj.reelUrl}
-                  src={activeProj.reelUrl}
+                  key={activeProj.id}
+                  src={activeReelSrc}
                   poster={activeProj.thumbnail}
                   controls
                   autoPlay
                   loop
                   muted={modalMuted}
                   playsInline
+                  preload="auto"
                   style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                 />
               </div>
@@ -759,21 +822,24 @@ export function Skiper29Showcase() {
 
       <style>{`
         .skiper29-flush-heading {
-          height: 2.65rem;
           width: 100%;
+          padding: 0.45rem 0.5rem;
           text-align: center;
           font-family: var(--font-sans);
           font-weight: 500;
-          font-size: 2.75rem;
-          line-height: 0.9;
+          font-size: clamp(1.32rem, 6.2vw, 5.5rem);
+          line-height: 0.94;
           letter-spacing: -0.03em;
+          white-space: nowrap;
           overflow: hidden;
           text-transform: uppercase;
         }
         @media (min-width: 1024px) {
           .skiper29-flush-heading {
             height: 4.35rem;
+            padding: 0;
             font-size: 5.5rem;
+            line-height: 0.9;
           }
         }
         .skiper29-sitemap-link {

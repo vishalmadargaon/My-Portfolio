@@ -423,6 +423,7 @@ export function HeroSection() {
 
           {/* Skiper37 Animated Numbers */}
           <div
+            className="hero-metrics-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
@@ -435,6 +436,7 @@ export function HeroSection() {
             {HERO_METRICS.map((m) => (
               <div key={m.label}>
                 <div
+                  className="hero-metric-val"
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontWeight: 800,
@@ -445,7 +447,7 @@ export function HeroSection() {
                   <AnimatedNumber target={m.value} suffix={m.suffix} />
                 </div>
                 <div
-                  className="mono-tag"
+                  className="mono-tag hero-metric-label"
                   style={{ fontSize: '10px', color: 'var(--ink-muted)', marginTop: '0.35rem' }}
                 >
                   {m.label}
@@ -477,6 +479,18 @@ export function HeroSection() {
         @media (max-width: 960px) {
           .hero-split-grid {
             grid-template-columns: 1fr !important;
+          }
+        }
+        @media (max-width: 560px) {
+          .hero-metrics-grid {
+            gap: 0.65rem !important;
+          }
+          .hero-metric-val {
+            font-size: 1.2rem !important;
+          }
+          .hero-metric-label {
+            font-size: 8.5px !important;
+            letter-spacing: 0.08em !important;
           }
         }
       `}</style>

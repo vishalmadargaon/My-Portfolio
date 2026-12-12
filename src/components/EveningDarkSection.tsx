@@ -240,7 +240,7 @@ export function EveningDarkSection() {
             }}
           >
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
                 <span
                   className="mono-tag"
                   style={{
@@ -268,7 +268,7 @@ export function EveningDarkSection() {
                   marginBottom: '1.25rem',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.55rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.45rem', marginBottom: '0.55rem' }}>
                   <MessageSquareQuote size={16} color="#D9FF3F" />
                   <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>
                     {LINKEDIN_SIGNAL.quoteAuthor}
@@ -360,7 +360,7 @@ export function EveningDarkSection() {
           </div>
 
           {/* Right: Skiper48 Interactive Swipeable & Draggable Card Deck */}
-          <div style={{ position: 'relative', minHeight: '28rem' }}>
+          <div className="evening-deck-wrap" style={{ position: 'relative', minHeight: '28rem' }}>
             {EXPERIENCE_DECK.map((card, i) => {
               const rel = (i - deckIdx + EXPERIENCE_DECK.length) % EXPERIENCE_DECK.length;
               const isFront = rel === 0;
@@ -490,6 +490,15 @@ export function EveningDarkSection() {
         @media (max-width: 960px) {
           .evening-grid {
             grid-template-columns: 1fr;
+          }
+          .evening-deck-wrap {
+            min-height: 31rem !important;
+            margin-right: 0.35rem;
+          }
+        }
+        @media (max-width: 500px) {
+          .evening-deck-wrap {
+            min-height: 33.5rem !important;
           }
         }
       `}</style>
