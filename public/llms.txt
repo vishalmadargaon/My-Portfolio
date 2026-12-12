@@ -1,0 +1,20 @@
+# Vishal Madargaon
+
+> AI Developer, Co-Founder of Genz4U, and Full-Stack Engineer based in Bengaluru, India.
+
+## Identity & Links
+- Portfolio: https://vishalmadargaon.vercel.app/
+- GitHub: https://github.com/vishalmadargaon (1,037+ contributions)
+- LinkedIn: https://www.linkedin.com/in/vishal-madargaon-303503324/ (1,298+ followers)
+- Kaggle: https://www.kaggle.com/vishalmadargaon
+- Co-Founder Venture: Genz4U Studio (https://genz4u.pages.dev | @genz4u.studio)
+- Organization Experience: Yanisa Execution (AI Engineer — Multi-Agent & AI-SDR Systems), MindMatrix (239+ DAU), Navoditha Infotech Pvt. Ltd.
+- Email: vishalmadargaon120@gmail.com
+
+## Flagship AI & Full-Stack Projects
+1. PromptArena (https://github.com/vishalmadargaon/PromptArena): Multimodal Prompt Studio for visual, video & audio prompt engineering powered by Carbon, Argon & ChatGPT Astra.
+2. InsightLens (https://github.com/vishalmadargaon/InsightLens-Visual-Intelligence-): Real-time Android & Kotlin AI Vision app with sub-second edge object detection.
+3. KisanLink (https://github.com/vishalmadargaon/Kisan-Link): Voice-first regional agri-marketplace empowering Indian farmers via conversational speech AI.
+4. Smart AI Invoice (https://github.com/vishalmadargaon/smart-invoice-saas): Automated SaaS billing platform extracting invoice data, generating PDFs, and automating workflows.
+5. Workspace Radar AI (https://github.com/vishalmadargaon/Workspace-Radar-AI): Autonomous lead discovery and qualification agent tracking active workspace signals.
+6. EstateDirect (https://github.com/vishalmadargaon/EstateDirect): Zero-brokerage open-source real-estate marketplace to list, verify, tour, book, and close directly.
