@@ -87,6 +87,7 @@ export function ExpandGallerySection() {
               {/* Collapsed vertical bar */}
               {!isOpen && (
                 <div
+                  className="expand-collapsed-inner"
                   style={{
                     position: 'relative',
                     flex: 1,
@@ -120,7 +121,7 @@ export function ExpandGallerySection() {
                     {proj.index}
                   </span>
                   <span
-                    className="mono-tag"
+                    className="mono-tag expand-collapsed-title"
                     style={{
                       position: 'relative',
                       zIndex: 2,
@@ -249,9 +250,19 @@ export function ExpandGallerySection() {
             height: auto !important;
           }
           .expand-strip > div {
-            min-height: 4.5rem;
+            min-height: 4.2rem;
             flex-grow: 0 !important;
             flex-basis: auto !important;
+          }
+          .expand-collapsed-inner {
+            flex-direction: row !important;
+            padding: 0.95rem 1.15rem !important;
+            gap: 0.75rem;
+          }
+          .expand-collapsed-title {
+            writing-mode: horizontal-tb !important;
+            transform: none !important;
+            letter-spacing: 0.14em !important;
           }
         }
       `}</style>

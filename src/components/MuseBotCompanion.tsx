@@ -268,7 +268,7 @@ export function MuseBotCompanion() {
       <button
         type="button"
         onClick={() => setActive((a) => !a)}
-        className="mono-tag"
+        className="mono-tag muse-toggle-pill"
         style={{
           position: 'fixed',
           bottom: '1rem',
@@ -286,6 +286,16 @@ export function MuseBotCompanion() {
       >
         ● 3D BUSE: {active ? locomotion.toUpperCase() : 'PARKED'}
       </button>
+      <style>{`
+        @media (max-width: 560px) {
+          .muse-toggle-pill {
+            bottom: 0.75rem !important;
+            left: 0.75rem !important;
+            padding: 0.34rem 0.62rem !important;
+            font-size: 8.5px !important;
+          }
+        }
+      `}</style>
     </>
   );
 }

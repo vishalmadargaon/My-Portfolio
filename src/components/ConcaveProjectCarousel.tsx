@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ExternalLink, X, Sparkles } from 'lucide-react';
 import { FEATURED_PROJECTS, ProjectCardData } from '../data/portfolio';
+import { prefetchReel, useResolvedReelSrc } from '../utils/reelCache';
 
 /* Vivant Concave 3D Carousel ("Built to Be Remembered") + Skiper49 Inverted Perspective Carousel */
 export function ConcaveProjectCarousel() {
@@ -11,6 +12,7 @@ export function ConcaveProjectCarousel() {
   const [cursorVisible, setCursorVisible] = useState(false);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [dragStartX, setDragStartX] = useState<number | null>(null);
+  const { src: selectedReelSrc } = useResolvedReelSrc(selected?.reelUrl);
 
   const prev = () => setActive((i) => (i - 1 + FEATURED_PROJECTS.length) % FEATURED_PROJECTS.length);
   const next = () => setActive((i) => (i + 1) % FEATURED_PROJECTS.length);
@@ -175,6 +177,7 @@ export function ConcaveProjectCarousel() {
                 key={`${proj.id}-${offset}`}
                 onClick={() => {
                   if (isCenter) {
+                    prefetchReel(proj.reelUrl);
                     setModalShowReel(false);
                     setSelected(proj);
                   } else {
@@ -348,11 +351,11 @@ export function ConcaveProjectCarousel() {
               style={{
                 width: 'min(52rem, 100%)',
                 maxHeight: '90vh',
+                overflowX: 'hidden',
                 overflowY: 'auto',
                 borderRadius: '1.15rem',
                 background: '#FAF6EE',
                 color: '#111111',
-                overflow: 'hidden',
                 boxShadow: '0 36px 80px rgba(0,0,0,0.45)',
               }}
             >
@@ -368,12 +371,13 @@ export function ConcaveProjectCarousel() {
               >
                 {modalShowReel ? (
                   <video
-                    src={selected.reelUrl}
+                    src={selectedReelSrc}
                     poster={selected.thumbnail}
                     controls
                     autoPlay
                     loop
                     playsInline
+                    preload="auto"
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />
                 ) : (
